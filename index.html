@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДВИЖУХА</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0078D7; /* Классический цвет BSOD Windows 10/11 */
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            user-select: text;
+        }
+
+        .bsod-container {
+            max-width: 850px;
+            width: 100%;
+        }
+
+        .sad-face {
+            font-size: 110px;
+            line-height: 1;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .main-title {
+            font-size: 28px;
+            font-weight: 400;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        .timer-label {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .countdown {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 64px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 35px;
+            background: rgba(0, 0, 0, 0.15);
+            display: inline-block;
+            padding: 10px 25px;
+            border-left: 5px solid #ffffff;
+        }
+
+        .morse-box {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.85);
+            background: rgba(0, 0, 0, 0.12);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            word-wrap: break-word;
+        }
+
+        .tech-info {
+            font-size: 14px;
+            line-height: 1.6;
+            opacity: 0.85;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .fake-qr {
+            width: 75px;
+            height: 75px;
+            background: #ffffff;
+            color: #0078D7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 12px;
+            text-align: center;
+            flex-shrink: 0;
+            padding: 5px;
+        }
+
+        /* Блок, который появится в конце */
+        #final-screen {
+            display: none;
+            text-align: center;
+            width: 100%;
+        }
+
+        .loading-text {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 42px;
+            letter-spacing: 4px;
+            animation: blink 1.2s infinite;
+        }
+
+        video {
+            max-width: 100%;
+            max-height: 80vh;
+            border: 3px solid #ffffff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        @media (max-width: 600px) {
+            .sad-face { font-size: 75px; }
+            .main-title { font-size: 20px; }
+            .countdown { font-size: 38px; padding: 8px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bsod-container">
+        
+        <!-- ЭКРАН С ТАЙМЕРОМ (работает до 2 января 2027, 15:05 ЕКБ) -->
+        <div id="timer-screen">
+            <div class="sad-face">:(</div>
+            <div class="main-title">
+                На вашем устройстве возникла критическая ошибка. Мы собираем сведения о системе, после чего произойдёт принудительный сбой.
+            </div>
+
+            <div class="timer-label">САЙТ ЧОКНЕТСЯ ЧЕРЕЗ....</div>
+            <div class="countdown" id="timer">00:00:00</div>
+
+            <div class="morse-box">
+                ---. - --- --..-- / - -.-- / -.. ..- -- .- .-.. / ---. - --- / - --- / -... ..- -.. . - / - ..- - / .-- .- ...- -. --- . ..--.. / .- / -. . . . - .-.-.- / - . -... . / .--. .-. .. -.. . - ... .-.- / ...- -.. .- - -..- --..-- / - -.-- / --.. .-. .-.- / .--. --- - .-. .- - .. .-.. / .-- .-. . -- .-.- .-.-.- / .-.. --- ....
+            </div>
+
+            <div class="tech-info">
+                <div class="fake-qr">ERR<br>0x000<br>ARG</div>
+                <div>
+                    Если вы обратитесь в службу поддержки, сообщите им этот код:<br>
+                    Код остановки: CRITICAL_PROCESS_DIED_SOON<br>
+                    Не выключайте питание до завершения отсчёта.
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- ФИНАЛЬНЫЙ ЭКРАН (появится автоматически, когда время выйдет)          -->
+        <!-- ===================================================================== -->
+        <div id="final-screen">
+            
+            <!-- 1. ЗАГЛУШКА: Когда захочешь добавить видео, просто удали строчку ниже -->
+            <div class="loading-text">ЗАГРУЗКА...</div>
+
+            <!-- 2. МЕСТО ДЛЯ ВИДЕО: Чтобы включить видео, убери символы "<!--" перед <video и "-->" после </video> -->
+            <!-- И впиши название своего файла вместо video.mp4 (например, secret.mp4) -->
+            
+            <!--
+            <video controls autoplay playsinline>
+                <source src="video.mp4" type="video/mp4">
+                Ваш браузер не поддерживает видео.
+            </video>
+            -->
+
+        </div>
+        <!-- ===================================================================== -->
+
+    </div>
+
+    <script>
+        // Точное время: 2 января 2027 года, 15:05 по Екатеринбургу (UTC+5)
+        const targetDate = new Date("2027-01-02T15:05:00+05:00").getTime();
+
+        const timerElement = document.getElementById("timer");
+        const timerScreen = document.getElementById("timer-screen");
+        const finalScreen = document.getElementById("final-screen");
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                clearInterval(interval);
+                timerScreen.style.display = "none";
+                finalScreen.style.display = "block";
+                return;
+            }
+
+            // Переводим всё в часы, минуты и секунды (даже если больше 24 часов)
+            const totalHours = Math.floor(distance / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const h = String(totalHours).padStart(2, '0');
+            const m = String(minutes).padStart(2, '0');
+            const s = String(seconds).padStart(2, '0');
+
+            timerElement.textContent = `${h}:${m}:${s}`;
+        }
+
+        updateTimer();
+        const interval = setInterval(updateTimer, 1000);
+    </script>
+
+</body>
+</html>
